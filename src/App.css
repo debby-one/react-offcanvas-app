@@ -1,0 +1,58 @@
+.App {
+  /* Offcanvasの幅をCSS変数として定義。Bootstrapの変数が読み込めない問題への対策 */
+  --bs-offcanvas-width: 400px;
+  position: relative;
+  overflow-x: hidden; /* 横方向のスクロールバーが表示されないようにする */
+}
+
+/* 
+  メインコンテンツ全体をスライドさせるためのラッパー
+  - position: relative; left: 0; width: 100%;: 通常時の位置と幅
+  - transition: transform ...: スライドのアニメーション効果
+  - background-color: white;: スライド時に背景が透けないように白で塗りつぶす
+  - height: calc(100vh - 56px);: 画面全体の高さから上部Navbarの高さを引いた分に設定
+    (上部Navbarはスライドしないため、その下の領域に収まるように調整)
+*/
+.page-wrapper {
+  position: relative;
+  left: 0;
+  width: 100%;
+  transition: transform 0.3s ease-in-out;
+  background-color: white;
+  height: calc(100vh - 56px);
+}
+
+/* 
+  メニューが開いたときにpage-wrapperを右にスライドさせるスタイル
+  - transform: translateX(var(--bs-offcanvas-width));: Offcanvasの幅分だけ右に移動
+*/
+.page-wrapper.menu-open {
+  transform: translateX(var(--bs-offcanvas-width));
+}
+
+/* 
+  メインコンテンツの表示領域
+  - height: 100%;: 親要素(page-wrapper)の高さに合わせる
+  - overflow-y: auto;: コンテンツがはみ出た場合に縦スクロールバーを表示
+*/
+.main-content-wrapper {
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* 
+  Offcanvasのデフォルトスタイルを上書きし、上部Navbarの下に配置
+  - position: fixed;: 画面の特定位置に固定
+  - top: 56px !important;: 上部Navbarの高さ分だけ下げる（!importantで強制適用）
+  - height: calc(100vh - 56px) !important;: 画面全体の高さからNavbarの高さを引いた分に調整
+  - .offcanvas.offcanvas-start: セレクタの特異性を上げてBootstrapのスタイルを上書き
+*/
+.offcanvas.offcanvas-start {
+  top: 56px !important;
+  height: calc(100vh - 56px) !important;
+}
+
+/* Offcanvasが開いているときは、transformをリセットして左端に表示 */
+.offcanvas.show {
+  transform: translateX(0);
+}
