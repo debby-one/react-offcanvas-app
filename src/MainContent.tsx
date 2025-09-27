@@ -1,11 +1,73 @@
 import React from 'react';
-import { Button, Navbar, Container } from 'react-bootstrap';
+import { Button, Navbar, Container, Table } from 'react-bootstrap';
 import { List } from 'react-bootstrap-icons';
+import { Bar } from 'react-chartjs-2';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js';
+
+// Chart.jsに必要なコンポーネントを登録
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 // 親コンポーネントから渡されるpropsの型定義
 type MainContentProps = {
   onMenuClick: () => void; // ハンバーガーメニュークリック時に呼び出す関数
 };
+
+// グラフ用のデータ
+const chartData = {
+  labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+  datasets: [
+    {
+      label: 'Dataset 1',
+      data: [65, 59, 80, 81, 56, 55, 40],
+      backgroundColor: 'rgba(255, 99, 132, 0.5)',
+    },
+    {
+      label: 'Dataset 2',
+      data: [28, 48, 40, 19, 86, 27, 90],
+      backgroundColor: 'rgba(53, 162, 235, 0.5)',
+    },
+  ],
+};
+
+// グラフのオプション
+const chartOptions = {
+  responsive: true,
+  plugins: {
+    legend: {
+      position: 'top' as const,
+    },
+    title: {
+      display: true,
+      text: 'Chart.js Bar Chart',
+    },
+  },
+};
+
+// 表形式のデータ
+const tableData = [
+  { month: 'January', dataset1: 65, dataset2: 28 },
+  { month: 'February', dataset1: 59, dataset2: 48 },
+  { month: 'March', dataset1: 80, dataset2: 40 },
+  { month: 'April', dataset1: 81, dataset2: 19 },
+  { month: 'May', dataset1: 56, dataset2: 86 },
+  { month: 'June', dataset1: 55, dataset2: 27 },
+  { month: 'July', dataset1: 40, dataset2: 90 },
+];
 
 function MainContent({ onMenuClick }: MainContentProps) {
   return (
@@ -27,13 +89,31 @@ function MainContent({ onMenuClick }: MainContentProps) {
 
       {/* メインコンテンツの表示領域 */}
       <div className="mt-4">
-        <h1>Welcome to the Main Area</h1>
-        <p>
-          This is the main content of your application. The Offcanvas menu will open and close within this area.
-        </p>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat. Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim. Pellentesque congue. Ut in risus volutpat libero pharetra tempor. Cras vestibulum bibendum augue. Praesent egestas leo in pede. Praesent blandit odio eu enim. Pellentesque sed dui ut augue blandit sodales. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aliquam nibh. Mauris ac mauris sed pede pellentesque fermentum. Maecenas adipiscing ante non diam.
-        </p>
+        <h1>Dashboard</h1>
+        <p>This page displays data in a table and a chart.</p>
+
+        <h2 className="mt-4">Data Table</h2>
+        <Table striped bordered hover responsive>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Dataset 1</th>
+              <th>Dataset 2</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tableData.map((row, index) => (
+              <tr key={index}>
+                <td>{row.month}</td>
+                <td>{row.dataset1}</td>
+                <td>{row.dataset2}</td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+
+        <h2 className="mt-4">Data Chart</h2>
+        <Bar options={chartOptions} data={chartData} />
       </div>
     </div>
   );
